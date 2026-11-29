@@ -771,26 +771,18 @@ html[data-lang="zh"] .bio p {
   margin-top: 0.35rem;
 }
 
-.photo-strip {
+.photo-strip,
+.photo-strip-pair,
+.photo-strip-portrait-lead,
+.photo-strip-portrait-pair,
+.photo-strip-wide-lead {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.45rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
   margin-top: 0.75rem;
-}
-
-/* A one- or two-photo strip should not leave empty 3-column tracks. */
-.photo-strip:has(> :nth-child(1):last-child) {
-  grid-template-columns: min(100%, 46rem);
-}
-
-.photo-strip:has(> :nth-child(2):last-child) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 49rem;
-}
-
-.photo-strip-pair {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 42rem;
+  max-width: none;
+  list-style: none;
+  padding: 0;
 }
 
 .photo-open,
@@ -804,11 +796,6 @@ html[data-lang="zh"] .bio p {
   cursor: zoom-in;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-}
-
-.photo-wide {
-  width: min(100%, 46rem);
-  margin: 0.75rem 0 0;
 }
 
 .photo-open img,
@@ -826,18 +813,6 @@ html[data-lang="zh"] .bio p {
 .photo-wide.photo-natural img {
   object-fit: contain;
   object-position: center;
-}
-
-/* Mixed portrait/landscape strips share the same 4:3 box and equal column widths. */
-.photo-strip-portrait-lead,
-.photo-strip-portrait-pair,
-.photo-strip-wide-lead {
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-}
-
-.photo-strip-portrait-pair,
-.photo-strip-wide-lead {
-  max-width: 49rem;
 }
 
 .photo-open.is-portrait,
@@ -1088,90 +1063,6 @@ html[data-lang="zh"] .bio p {
   margin-top: 0.12rem;
 }
 
-/* Multi-photo strips: JS wraps the ul in .photo-carousel and adds .is-carousel. One-photo strips stay a grid. */
-.photo-carousel {
-  position: relative;
-  margin-top: 0.75rem;
-}
-
-.photo-strip.is-carousel {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  gap: 0;
-  margin-top: 0;
-  max-width: none;
-  grid-template-columns: none;
-  scrollbar-width: none;
-}
-
-.photo-strip.is-carousel::-webkit-scrollbar {
-  display: none;
-}
-
-.photo-strip.is-carousel > li {
-  flex: 0 0 100%;
-  min-width: 100%;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.photo-carousel-btn {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  transform: translateY(-50%);
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(17, 17, 17, 0.55);
-  color: #fff;
-  font-size: 1.25rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.photo-carousel-btn:hover,
-.photo-carousel-btn:focus-visible {
-  background: rgba(17, 17, 17, 0.75);
-}
-
-.photo-carousel-prev { left: 0.4rem; }
-.photo-carousel-next { right: 0.4rem; }
-
-.photo-carousel-dots {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.45rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.photo-carousel-dots button {
-  width: 0.55rem;
-  height: 0.55rem;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: #cfcfcf;
-  cursor: pointer;
-}
-
-.photo-carousel-dots button.is-active {
-  background: #333;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .photo-strip.is-carousel {
-    scroll-behavior: auto;
-  }
-}
-
 .photo-dialog {
   width: min(92vw, 920px);
   border: 0;
@@ -1334,14 +1225,17 @@ html[data-lang="zh"] .bio p {
     gap: 0.15rem;
   }
 
+  .cert-grid,
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
   .photo-strip,
   .photo-strip-pair,
   .photo-strip-portrait-lead,
   .photo-strip-portrait-pair,
-  .photo-strip-wide-lead,
-  .cert-grid,
-  .cards {
-    grid-template-columns: 1fr;
+  .photo-strip-wide-lead {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .photo-open,
@@ -1377,5 +1271,13 @@ html[data-lang="zh"] .bio p {
 
   .school-logo-dept {
     max-width: 8.5rem;
+  }
+
+  .photo-strip,
+  .photo-strip-pair,
+  .photo-strip-portrait-lead,
+  .photo-strip-portrait-pair,
+  .photo-strip-wide-lead {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
