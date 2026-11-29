@@ -309,6 +309,21 @@ html[data-lang="zh"] .only-en {
   color: #1a1a1a;
 }
 
+.role-postnom {
+  white-space: nowrap;
+}
+
+.role abbr {
+  font-style: normal;
+  font-weight: inherit;
+  letter-spacing: 0.02em;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.16em;
+  text-decoration-color: #888;
+  cursor: help;
+  white-space: nowrap;
+}
+
 .role-chair {
   margin-top: 0.15rem;
   font-family: var(--serif);
