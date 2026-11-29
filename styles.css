@@ -533,6 +533,32 @@ html[data-lang="zh"] .bio p {
   margin-bottom: 0;
 }
 
+/* Awards on a Lab Members card: same type size as the card body, site dash mark, scoped so other cards are unchanged. */
+.people-awards-label {
+  margin: 0 0 0.2rem;
+}
+
+.people-award-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.people-award-list li {
+  position: relative;
+  padding-left: 1.15rem;
+  margin: 0.18rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.people-award-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: #666;
+}
+
 .cert-grid li.has-issuer-logo {
   display: flex;
   align-items: flex-start;
