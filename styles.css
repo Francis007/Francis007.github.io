@@ -419,14 +419,16 @@ html[data-lang="zh"] .bio p {
   flex-shrink: 0;
 }
 
-.edu li.has-school-logo {
+.edu li.has-school-logo,
+.dash li.has-school-logo {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
   padding-left: 0;
 }
 
-.edu li.has-school-logo::before {
+.edu li.has-school-logo::before,
+.dash li.has-school-logo::before {
   content: none;
 }
 
@@ -456,7 +458,17 @@ html[data-lang="zh"] .bio p {
 
 .school-logo-dept {
   height: 2.15rem;
-  max-width: 11.5rem;
+  max-width: 13rem;
+}
+
+.subhead.has-org-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.subhead.has-org-logo .school-logo {
+  margin-top: 0;
 }
 
 .role-chair.has-org-logo,
@@ -766,12 +778,23 @@ html[data-lang="zh"] .bio p {
   margin-top: 0.75rem;
 }
 
+/* A one- or two-photo strip should not leave empty 3-column tracks. */
+.photo-strip:has(> :nth-child(1):last-child) {
+  grid-template-columns: min(100%, 46rem);
+}
+
+.photo-strip:has(> :nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 49rem;
+}
+
 .photo-strip-pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   max-width: 42rem;
 }
 
-.photo-open {
+.photo-open,
+.photo-wide {
   display: block;
   width: 100%;
   margin: 0;
@@ -783,6 +806,11 @@ html[data-lang="zh"] .bio p {
   aspect-ratio: 4 / 3;
 }
 
+.photo-wide {
+  width: min(100%, 46rem);
+  margin: 0.75rem 0 0;
+}
+
 .photo-open img,
 .photo-wide img {
   width: 100%;
@@ -791,50 +819,31 @@ html[data-lang="zh"] .bio p {
   display: block;
 }
 
-.photo-wide {
-  display: block;
-  width: min(100%, 46rem);
-  margin: 0.75rem 0 0;
-  padding: 0;
-  border: 1px solid #e5e5e5;
-  background: #f4f4f4;
-  cursor: zoom-in;
-  overflow: hidden;
-  aspect-ratio: 4 / 3;
-}
-
-/* A single photo shown whole at its own proportions (wide screenshots and group shots). */
-.photo-wide.photo-natural {
-  aspect-ratio: auto;
-}
-
+/* Certificates, nameplates, and screenshots with text: same 4:3 box, nothing cropped. */
+.photo-open.photo-contain img,
+.photo-wide.photo-contain img,
+.photo-open.cert-thumb img,
 .photo-wide.photo-natural img {
-  height: auto;
+  object-fit: contain;
+  object-position: center;
 }
 
-/* A portrait photo leading two landscape photos: one row, equal heights, nothing cropped. */
-.photo-strip-portrait-lead {
-  grid-template-columns: minmax(0, 9fr) minmax(0, 16fr) minmax(0, 16fr);
-}
-
-/* A portrait photo beside a landscape photo: one row, equal heights, nothing cropped. */
-.photo-strip-portrait-pair {
-  grid-template-columns: minmax(0, 9fr) minmax(0, 16fr);
-  max-width: 49rem;
-}
-
-.photo-open.is-portrait {
-  aspect-ratio: 3 / 4;
-}
-
-/* A 16:9 photo leading a 4:3 photo: one row, equal heights, nothing cropped. */
+/* Mixed portrait/landscape strips share the same 4:3 box and equal column widths. */
+.photo-strip-portrait-lead,
+.photo-strip-portrait-pair,
 .photo-strip-wide-lead {
-  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+.photo-strip-portrait-pair,
+.photo-strip-wide-lead {
   max-width: 49rem;
 }
 
-.photo-open.is-wide {
-  aspect-ratio: 16 / 9;
+.photo-open.is-portrait,
+.photo-open.is-wide,
+.photo-wide.photo-natural {
+  aspect-ratio: 4 / 3;
 }
 
 .photo-open img.pos-award { object-position: center 18%; }
@@ -1000,6 +1009,16 @@ html[data-lang="zh"] .bio p {
 
 .cert-thumb {
   aspect-ratio: 3 / 4;
+}
+
+/* News certificate uses the same 4:3 story box as other News photos. */
+.story .cert-layout {
+  grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr);
+}
+
+.story .photo-open.cert-thumb {
+  aspect-ratio: 4 / 3;
+  width: 100%;
 }
 
 .cert-grid {
@@ -1325,8 +1344,9 @@ html[data-lang="zh"] .bio p {
     grid-template-columns: 1fr;
   }
 
-  .photo-open.is-portrait {
-    max-width: 24rem;
+  .photo-open,
+  .photo-wide {
+    aspect-ratio: 4 / 3;
   }
 }
 
