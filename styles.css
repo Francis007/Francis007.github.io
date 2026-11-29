@@ -471,6 +471,7 @@ html[data-lang="zh"] .bio p {
   margin-top: 0;
 }
 
+.role.has-org-logo,
 .role-chair.has-org-logo,
 .aff.has-org-logo {
   display: flex;
