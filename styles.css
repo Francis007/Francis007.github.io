@@ -931,21 +931,107 @@ html[data-lang="zh"] .bio p {
 }
 
 
-/* Interactive teaching-tool cards in #teaching, grouped by course. */
+/* Current-course table on #teaching: one row per semester. */
+.course-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.15rem 0 0.2rem;
+}
+
+.course-table th,
+.course-table td {
+  border-top: 1px solid #eeeeee;
+  padding: 0.65rem 1rem 0.65rem 0;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.course-table thead th {
+  color: #666;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-top: none;
+}
+
+.course-table tbody th {
+  font-weight: 500;
+  color: #444;
+  white-space: nowrap;
+  width: 1%;
+}
+
+.course-table .course-term {
+  display: block;
+  color: #666;
+  font-weight: 400;
+  font-size: 0.92rem;
+}
+
+.course-table td ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.15rem;
+}
+
+.course-table td li {
+  margin: 0;
+}
+
+/* Interactive teaching-tool cards in #teaching, grouped by course and collapsed. */
 .tool-groups {
   margin-top: 0.35rem;
 }
 
-.tool-group + .tool-group {
-  margin-top: 1.45rem;
+.tool-group {
+  border-top: 1px solid #eeeeee;
 }
 
-.tool-group h4 {
-  margin: 0 0 0.7rem;
+.tool-group > summary {
+  cursor: pointer;
   font-family: var(--sans);
   font-size: 1.05rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.45;
+  padding: 0.7rem 0;
+  list-style: none;
+}
+
+.tool-group > summary::-webkit-details-marker,
+.tool-group > summary::marker {
+  display: none;
+}
+
+.tool-group > summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1.05em;
+  margin-right: 0.15rem;
+  color: #888;
+  font-weight: 400;
+}
+
+.tool-group[open] > summary::before {
+  content: "▾";
+}
+
+.tool-group[open] > summary {
+  padding-bottom: 0.55rem;
+}
+
+.tool-group .tool-cards,
+.tool-group .fig-stack {
+  margin: 0 0 0.95rem;
+}
+
+.teaching-earlier {
+  margin: 1.5rem 0 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.55;
 }
 
 .tool-cards {
@@ -1015,6 +1101,33 @@ html[data-lang="zh"] .bio p {
 @media (max-width: 600px) {
   .tool-cards {
     grid-template-columns: 1fr;
+  }
+
+  .course-table thead {
+    display: none;
+  }
+
+  .course-table tbody th,
+  .course-table tbody td {
+    display: block;
+    width: auto;
+    padding-right: 0;
+    white-space: normal;
+  }
+
+  .course-table tbody th {
+    border-top: 1px solid #eeeeee;
+    padding-bottom: 0.15rem;
+  }
+
+  .course-table tbody td {
+    border-top: none;
+    padding-top: 0.15rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .course-table tbody tr:first-child th {
+    border-top: 1px solid #eeeeee;
   }
 }
 .cert-layout {
