@@ -450,6 +450,101 @@ html[data-lang="zh"] .bio p {
   margin-top: 0.12rem;
 }
 
+.school-logo-wide {
+  max-width: 5.75rem;
+}
+
+.school-logo-dept {
+  height: 2.15rem;
+  max-width: 11.5rem;
+}
+
+.role-chair.has-org-logo,
+.aff.has-org-logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.role-chair.has-org-logo .school-logo,
+.aff.has-org-logo .school-logo {
+  margin-top: 0.12rem;
+}
+
+.people-cards {
+  list-style: none;
+  margin: 0 0 1.35rem;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.people-card {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  border: 1px solid #eee;
+  padding: 0.85rem;
+}
+
+.people-card-photo {
+  width: 7.5rem;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: #f4f4f4;
+}
+
+.people-card-body h3 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.people-card-aff {
+  color: #444;
+  margin: 0 0 0.45rem;
+}
+
+.people-card-body p {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.people-card-body p:last-child {
+  margin-bottom: 0;
+}
+
+.cert-grid li.has-issuer-logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.issuer-logo {
+  display: block;
+  height: 1.7rem;
+  width: auto;
+  max-width: 3.6rem;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+.issuer-logo-wide {
+  max-width: 4.6rem;
+}
+
+.issuer-body {
+  min-width: 0;
+  flex: 1;
+}
+
 .page {
   padding: 2.15rem 0 0.5rem;
 }
@@ -1246,5 +1341,21 @@ html[data-lang="zh"] .bio p {
   .wrap,
   .header-inner {
     width: min(var(--wrap), calc(100% - 1.5rem));
+  }
+}
+
+@media (max-width: 640px) {
+  .people-card {
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.7rem;
+  }
+
+  .people-card-photo {
+    width: 5.6rem;
+  }
+
+  .school-logo-dept {
+    max-width: 8.5rem;
   }
 }
