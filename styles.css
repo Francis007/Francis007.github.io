@@ -574,6 +574,39 @@ html[data-lang="zh"] .bio p {
   color: #666;
 }
 
+/* Collapsible award/certificate gallery on an alumni people-card. Scoped so lab-member cards stay unchanged. */
+.people-card-gallery {
+  grid-column: 1 / -1;
+  margin-top: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid #eee;
+}
+
+.people-card-gallery > summary {
+  cursor: pointer;
+  color: var(--link-deep);
+  font-size: 0.92rem;
+}
+
+.people-card-gallery .photo-strip,
+.people-card-gallery .photo-strip-pair {
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  margin-top: 0.55rem;
+}
+
+.people-gallery-item {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.people-gallery-cap {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
 .cert-grid li.has-issuer-logo {
   display: flex;
   align-items: flex-start;
