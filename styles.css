@@ -458,13 +458,13 @@ html[data-lang="zh"] .bio p {
 
 .record.has-school-logo > p {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.5rem;
   margin: 0;
 }
 
 .record.has-school-logo .school-logo {
-  margin-top: 0.12rem;
+  margin-top: 0;
 }
 
 .school-logo-wide {
@@ -490,13 +490,13 @@ html[data-lang="zh"] .bio p {
 .role-chair.has-org-logo,
 .aff.has-org-logo {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 0.5rem;
 }
 
 .role-chair.has-org-logo .school-logo,
 .aff.has-org-logo .school-logo {
-  margin-top: 0.12rem;
+  margin-top: 0;
 }
 
 .people-cards {
