@@ -837,6 +837,17 @@ html[data-lang="zh"] .bio p {
   margin: 0.25rem 0 0.35rem;
 }
 
+.story h3.has-org-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.story h3.has-org-logo .school-logo {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+
 .meta {
   color: #666;
   font-size: 0.9rem;
