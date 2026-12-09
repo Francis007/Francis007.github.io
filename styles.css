@@ -908,6 +908,8 @@ html[data-lang="zh"] .bio p {
 }
 
 .photo-open img.pos-award { object-position: center 18%; }
+.photo-open img.pos-tsri-cmp { object-position: center top; }
+.photo-open img.pos-tsri-tsv { object-position: center 55%; }
 .photo-open img.pos-pitch { object-position: center 62%; }
 .photo-open img.pos-poster { object-position: center 16%; }
 .photo-open img.pos-group { object-position: center 22%; }
